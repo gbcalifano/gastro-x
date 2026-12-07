@@ -11,7 +11,10 @@ The site is plain HTML, CSS and JavaScript. There is no build step and no framew
 | `index.html`, `project.html`, `team.html`, `news.html`, `outputs.html` | Site pages. Each page carries its own header and footer. |
 | `demo/` | "Open a fridge", the first element of the project demonstrator (deliverable D4.1). |
 | `assets/style.css` | Styles for the whole site, including dark mode. |
-| `assets/fonts/` | Fraunces and Inter, self-hosted under the SIL Open Font License. |
+| `assets/home.js` | The home page scene: food scattered round the kitchen gathers into one dinner as you scroll. |
+| `assets/food/` | Food photographs cut out like paper, used on the home page, round the edges of each page and in page headers. |
+| `assets/people/` | Portraits on the team page, cut out the same way. |
+| `assets/fonts/` | Inter, Reenie Beanie and Fraunces (only for the demo menu), self-hosted under the SIL Open Font License. |
 | `assets/eu-funded.png`, `assets/eu-funded-neg.png` | "Funded by the European Union" emblem, for light and dark backgrounds. |
 | `404.html`, `CNAME`, `.nojekyll` | GitHub Pages configuration. |
 
@@ -29,7 +32,13 @@ Then open <http://localhost:8000>. The demo loads `demo/items.json`, so pages mu
 
 ## Deployment
 
-GitHub Pages publishes the `main` branch from the repository root. The custom domain is set in `CNAME`, and HTTPS is enforced. Pages link to `assets/style.css` and `demo/demo.js` with a version query (`?v=YYYYMMDD`); update it in every page when either file changes, so browsers do not serve a cached copy.
+GitHub Pages publishes the `main` branch from the repository root. The custom domain is set in `CNAME`, and HTTPS is enforced. Pages link to `assets/style.css`, `assets/home.js` and `demo/demo.js` with a version query (`?v=YYYYMMDD`); update it in every page when either file changes, so browsers do not serve a cached copy.
+
+## Image credits
+
+The food cut-outs in `assets/food/` are made from public-domain photographs by Evan-Amos on Wikimedia Commons: 6-Pack-Chicken-Eggs, Zucchini-Whole, Red-Pepper, Baby-Port-Mushrooms, CSA-Red-Spring-Onions, Honeycrisp-Apple, Whole-Lemon, Banana-Single and Cherry-Tomatoes-in-Pack. They were cut out, regraded and given a paper edge for this site.
+
+The portrait of Charles Spence on the team page is by Sam Frost, from [Luxeat](https://luxeat.com/blog/charles-spence-the-science-of-food-and-memories/).
 
 ## Privacy
 

@@ -9,12 +9,14 @@
   <meta property="og:description" content="GASTRO-X studies whether sensory cues can make AI recipe suggestions more trustworthy and help households waste less food. MSCA Postdoctoral Fellowship, University of Oxford.">
   <meta property="og:type" content="website">
   <meta name="color-scheme" content="light dark">
-  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261012">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/reenie-beanie-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=20261207k">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/home.js?v=20261207i" defer></script>
   <script data-goatcounter="https://gastro-x.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -32,13 +34,21 @@
   </header>
 
   <main id="main">
-    <div class="wrap">
-      <section class="head">
-        <p class="kicker">University of Oxford · Crossmodal Research Laboratory</p>
-        <h1>GASTRO-X</h1>
-        <p class="sub">Can the senses teach artificial intelligence to suggest meals we would trust, and waste less doing it?</p>
-      </section>
-      <div class="orn">✕</div>
+    <section class="table" id="table">
+      <div class="stage" id="stage" data-food="assets/food/">
+        <div class="question" id="question">
+          <h1>Can the senses teach artificial intelligence to suggest meals we would <span class="sr">trust</span><span class="hand" id="word" aria-hidden="true">trust</span>, and waste less doing it?</h1>
+          <p>GASTRO-X, a Marie Skłodowska-Curie project at the Crossmodal Research Laboratory, University of Oxford</p>
+        </div>
+        <div class="recipe" id="dinner">
+          <p>Dinner for two, from what was about to go to waste</p>
+          <p class="hand">Courgette, pepper and mushroom frittata</p>
+        </div>
+        <p class="scribble scroll-hint" id="scroll-hint" aria-hidden="true">scroll &darr;</p>
+      </div>
+    </section>
+
+    <div class="wrap after">
 
       <div class="col">
         <p class="lead">Households produce more than half of the food wasted in the European Union. Generative AI can already suggest what to cook with what is left in the fridge, but many people do not trust a machine on matters of taste.</p>
@@ -49,7 +59,7 @@
         <h2 class="it" id="courses">The project, in four courses</h2>
         <div class="course">
           <div class="row"><span class="num">I.</span><span><a href="project.html#benchmark">Benchmark</a></span><span class="dots"></span><span class="when">2026–27</span></div>
-          <p class="desc">AI models and home cooks, twenty realistic fridges</p>
+          <p class="desc">AI models and home cooks, cooking from the same kitchens</p>
         </div>
         <div class="course">
           <div class="row"><span class="num">II.</span><span><a href="project.html#senses">The senses</a></span><span class="dots"></span><span class="when">2027</span></div>
@@ -57,13 +67,12 @@
         </div>
         <div class="course">
           <div class="row"><span class="num">III.</span><span><a href="project.html#nudge">The nudge</a></span><span class="dots"></span><span class="when">2027–28</span></div>
-          <p class="desc">Trust, tested in four European countries</p>
+          <p class="desc">Does sensory realism build trust?</p>
         </div>
         <div class="course">
           <div class="row"><span class="num">IV.</span><span><a href="project.html#demo">The demo</a></span><span class="dots"></span><span class="when">2028</span></div>
           <p class="desc">An open kitchen assistant, served on this site</p>
         </div>
-        <p class="note">Marie Skłodowska-Curie Postdoctoral Fellowship, 2026–2028</p>
       </section>
 
       <dl class="facts">
@@ -78,7 +87,7 @@
         <article class="entry">
           <time datetime="2026-10-11">11 October 2026</time>
           <h3><a href="news.html#fridges">Twenty fridges, built from statistics</a></h3>
-          <p>The kitchens for the first study now come from national purchase and food waste data, and you can open one in the <a href="demo/">demo</a>. <a href="news.html">All news</a></p>
+          <p>The kitchens for the first study are built from national statistics, and you can cook in one in the <a href="demo/">demo</a>. <a href="news.html">All news</a></p>
         </article>
       </div>
     </div>

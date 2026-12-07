@@ -9,12 +9,20 @@
   <meta property="og:description" content="Aims, studies and open science practices of the GASTRO-X project.">
   <meta property="og:type" content="website">
   <meta name="color-scheme" content="light dark">
-  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261012">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/reenie-beanie-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=20261207k">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script data-goatcounter="https://gastro-x.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+  <div class="frame" aria-hidden="true">
+    <img src="assets/food/pepper.webp" alt="" style="--x:93%;--y:15%;--r:8deg;--w:150px;view-transition-name:food-pepper">
+    <img src="assets/food/courgette.webp" alt="" style="--x:2%;--y:42%;--r:-28deg;--w:230px;view-transition-name:food-courgette">
+    <img src="assets/food/mushrooms.webp" alt="" style="--x:96%;--y:68%;--r:6deg;--w:170px;view-transition-name:food-mushrooms">
+    <img src="assets/food/lemon.webp" alt="" style="--x:5%;--y:88%;--r:-10deg;--w:140px;view-transition-name:food-lemon">
+    <img src="assets/food/eggs.webp" alt="" style="--x:86%;--y:97%;--r:-4deg;--w:190px;view-transition-name:food-eggs">
+  </div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -34,6 +42,7 @@
   <main id="main">
     <div class="wrap">
       <section class="head page">
+        <img class="cut" src="assets/food/pepper.webp" alt="" width="200" height="120" style="right:4%;top:2rem;width:140px;transform:rotate(-6deg)">
         <p class="kicker">The project</p>
         <h1>Trust, by the senses</h1>
         <p class="sub">What it takes for people to follow an AI’s advice in the kitchen, and whether it helps them waste less food.</p>
@@ -54,23 +63,23 @@
         <h2 class="it" id="courses">Four courses</h2>
         <div class="course" id="benchmark">
           <div class="row"><span class="num">I.</span><span>Benchmark</span><span class="dots"></span><span class="when">2026–27</span></div>
-          <p class="desc">AI models against home cooks</p>
-          <p class="more">Twenty realistic “fridge-and-pantry” scenarios, five for each of four countries from different parts of Europe (Italy, Germany, Poland and the United Kingdom), are built from official statistics on what households buy and what they throw away. Home cooks in these countries and several leading AI models then plan one dish for two people from the same scenarios, and we compare how much of the food at risk they use and how safe the recipes are. You can <a href="demo/">open a fridge</a> built with the same rules.</p>
+          <p class="desc">AI models and home cooks</p>
+          <p class="more">Home cooks and AI models plan dinner from the same realistic kitchens, and we compare how much of the food at risk they rescue. You can <a href="demo/">open a kitchen</a> stocked in a similar way.</p>
         </div>
         <div class="course" id="senses">
           <div class="row"><span class="num">II.</span><span>The senses</span><span class="dots"></span><span class="when">2027</span></div>
           <p class="desc">Teaching AI what food should feel like</p>
-          <p class="more">A Gastrophysics Prompt Handbook will turn findings on crossmodal correspondences into instructions an AI model can follow. The model will produce recipe bundles with a description, an image and a short sound, with and without the handbook, and multisensory researchers will rate them blind.</p>
+          <p class="more">A Gastrophysics Prompt Handbook will turn what we know about how the senses shape flavour into instructions an AI model can follow.</p>
         </div>
         <div class="course" id="nudge">
           <div class="row"><span class="num">III.</span><span>The nudge</span><span class="dots"></span><span class="when">2027–28</span></div>
           <p class="desc">Does sensory realism build trust?</p>
-          <p class="more">An online experiment in four countries will show people an AI recipe as plain text, as text with an image, or as the full sensory bundle, with or without disclosure that it came from AI. We will measure trust and willingness to try the recipe.</p>
+          <p class="more">An experiment will test whether sensory cues make people more willing to trust and try a recipe suggested by AI.</p>
         </div>
         <div class="course" id="demo">
           <div class="row"><span class="num">IV.</span><span>The demo</span><span class="dots"></span><span class="when">2028</span></div>
           <p class="desc">An open kitchen assistant</p>
-          <p class="more">The findings will go into an open-source web prototype, released on GitHub and available to try on <a href='demo/'>this site</a>, where a first piece, the scenario generator, can already be tried.</p>
+          <p class="more">The findings will go into an open-source kitchen assistant. A first piece, the <a href="demo/">kitchen demo</a>, can already be tried.</p>
         </div>
       </section>
 

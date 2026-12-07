@@ -9,13 +9,21 @@
   <meta property="og:description" content="Kitchens stocked live from national purchase and food waste statistics, as in the GASTRO-X scenarios.">
   <meta property="og:type" content="website">
   <meta name="color-scheme" content="light dark">
-  <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=20261023">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/reenie-beanie-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20261207k">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script data-goatcounter="https://gastro-x.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script src="demo.js?v=20261023" defer></script>
+  <script src="demo.js?v=20261207d" defer></script>
 </head>
 <body>
+  <div class="frame" aria-hidden="true">
+    <img src="../assets/food/eggs.webp" alt="" style="--x:94%;--y:16%;--r:10deg;--w:190px;view-transition-name:food-eggs">
+    <img src="../assets/food/onions.webp" alt="" style="--x:1%;--y:26%;--r:18deg;--w:210px;view-transition-name:food-onions">
+    <img src="../assets/food/tomatoes.webp" alt="" style="--x:4%;--y:84%;--r:-6deg;--w:160px;view-transition-name:food-tomatoes">
+    <img src="../assets/food/courgette.webp" alt="" style="--x:95%;--y:62%;--r:-30deg;--w:230px;view-transition-name:food-courgette">
+    <img src="../assets/food/apple.webp" alt="" style="--x:86%;--y:98%;--r:6deg;--w:140px;view-transition-name:food-apple">
+  </div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -35,10 +43,10 @@
   <main id="main">
     <div class="wrap">
       <section class="head page">
+        <img class="cut" src="../assets/food/eggs.webp" alt="" width="200" height="120" style="right:2%;top:2.5rem;width:170px;transform:rotate(10deg)">
         <p class="kicker" data-i18n="kicker">Demo</p>
         <h1 data-i18n="title">What’s for dinner?</h1>
         <p class="sub" data-i18n="sub">A kitchen like the ones in our study, stocked from what households buy and what they throw away. Cook dinner for two with what you find.</p>
-        <p class="why" data-i18n="why">In the EU, households throw away about 70 kg of food per person a year: more than half of all food waste (Eurostat, 2022 data).</p>
       </section>
       <div class="orn">✕</div>
 
@@ -61,34 +69,31 @@
         </div>
       </div>
 
-      <section class="menu pantry" id="kitchen" aria-labelledby="kitchen-note" data-mode="play">
+      <section class="menu pantry" id="kitchen" aria-labelledby="menu-title" data-mode="play">
         <p class="note top" id="kitchen-note" aria-live="polite"></p>
-        <p class="instr" data-i18n="instr">Cook dinner for two: a main course, with a side dish if you like. Tap a food once to use part of it, twice to use all of it, a third time to put it back.</p>
+        <h2 class="menu-title" id="menu-title" data-i18n="menu_h">What you have at home</h2>
+        <p class="short" data-i18n="short">Plan one meal for two, to eat today. Use as much as you can, especially what will not keep. Tap a food to mark how much you use.</p>
+        <details class="brief"><summary data-i18n="full_sum">The full instructions, as in the study</summary><div id="brief"></div></details>
 
         <div class="result" id="result" tabindex="-1" hidden>
           <h2 id="res-title">Good rescue</h2>
+          <p class="res-meal" id="res-meal"></p>
           <p class="res-line" id="res-line"></p>
-          <div class="res-score"><span class="st-label" data-i18n="score_label">Rescue score</span><span id="res-score">0%</span><span class="bar"><span id="res-bar"></span></span><span class="small muted" data-i18n="score_expl">The share of the food likely to be thrown away that your dinner uses.</span></div>
+          <div class="res-score"><span class="st-label" data-i18n="score_label">Rescue score</span><span id="res-score">0%</span><span class="bar"><span id="res-bar"></span></span></div>
           <p class="res-fact" id="res-fact"></p>
-          <p class="res-study" data-i18n="study">In the study, home cooks in four countries and three AI models cook from kitchens like this one. Who leaves less food to waste? The results will appear on this site.</p>
+          <p class="res-study" data-i18n="study">In the study, home cooks and AI models cook from kitchens like this one. The results will appear on this site.</p>
           <div class="res-act">
             <button type="button" class="btn ghostbtn" id="res-again" data-i18n="again">Try this kitchen again</button>
             <button type="button" class="btn" id="res-restock" data-i18n="another">Another kitchen</button>
           </div>
-          <p class="legend reveal-legend"><span class="tag saved" data-i18n="saved">rescued</span> <span class="tag binned" data-i18n="binned">left to waste</span></p>
         </div>
 
-        <div class="zones">
-          <div>
-            <h3 class="shelf" data-i18n="z_fridge">Fridge and freezer</h3>
-            <div class="foods" id="z-fridge"></div>
-          </div>
-          <div>
-            <h3 class="shelf" data-i18n="z_cupboard">Cupboard</h3>
-            <div class="foods" id="z-cupboard"></div>
-            <h3 class="shelf" data-i18n="z_counter">Bread, fruit and vegetables</h3>
-            <div class="foods" id="z-counter"></div>
-          </div>
+        <div id="menu-list"></div>
+        <p class="extras" data-i18n="extras">Plus water, salt and cooking oil.</p>
+
+        <div class="namefield">
+          <label for="meal-name" data-i18n="name_q">What would you call your meal?</label>
+          <input type="text" id="meal-name" autocomplete="off" maxlength="90">
         </div>
 
         <div class="pot" id="pot">
@@ -99,19 +104,11 @@
 
       <div class="col">
         <details class="explain">
-          <summary data-i18n="ex_sum">How the score works</summary>
-          <p data-i18n="ex_p1">The score is the study’s waste-weighted use index. Every food carries a weight: the chance that it ends up in the bin if dinner does not use it. Food that is sprouting, wilting or going stale, food with a use-by date tomorrow, opened perishable packs and yesterday’s leftovers count fully (weight 1). Everything else counts by how often UK households throw that food away: about 0.41 for potatoes, 0.26 for bread, 0.05 for milk. The score is the weighted share of the kitchen that dinner uses, counting “part of it” as half.</p>
-          <p data-i18n="ex_p2">The weight of dinner is a rough estimate from typical pack sizes. Above 2 kg it is more than two people would eat; the study uses the same threshold to check that a high score does not come from cooking everything at once.</p>
+          <summary data-i18n="info_sum">How the score works, and where the food comes from</summary>
+          <p data-i18n="ex_p1"></p>
+          <p data-i18n="st_p"></p>
+          <p class="muted small" data-i18n="st_src"></p>
         </details>
-
-        <h2 data-i18n="st_h">How a kitchen is stocked</h2>
-        <ol class="steps">
-          <li data-i18n="st_1"><strong>Shelves.</strong> Every kitchen has the same 19 places: bread, a cake or pizza, two staples, three meats, a fish, three dairy items, two fruits, four vegetables, a tin or frozen bag, a sauce or snack. A fixed layout keeps kitchens comparable across countries.</li>
-          <li data-i18n="st_2"><strong>What people buy.</strong> Each place is filled by a weighted draw from national household budget statistics: the more households spend on a food, the more often it turns up. The draw is repeated hundreds of times and one of the most typical kitchens is kept.</li>
-          <li data-i18n="st_3"><strong>What people throw away.</strong> Six foods are then put at risk, drawn in proportion to how much of each food households waste: salad, potatoes and bread far more often than rice or milk.</li>
-          <li data-i18n="st_4"><strong>A leftover.</strong> Cooked food is one of the largest shares of household food waste, so every kitchen also has yesterday’s leftovers.</li>
-        </ol>
-        <p class="muted small" data-i18n="st_src">The 20 kitchens used in the study were drawn once, in advance, with the same rules, and are not shown here. Sources: DEFRA Family Food (UK, 2024/25), Destatis EVS 2018 (Germany), Statistics Poland Household Budget Survey 2024, ISTAT household expenditure and price basket 2025 (Italy), Eurostat HICP item weights, WRAP household food waste in the UK 2022. Quantities are typical shop packs. The code is open and will be released with the benchmark.</p>
       </div>
     </div>
   </main>
